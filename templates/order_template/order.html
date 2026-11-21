@@ -1,22 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Заказы</title>
+    <style>
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .block {
+            margin: 30px;
+            padding: 20px;
+            border: 1px solid rgb(212, 212, 212);
+            border-radius: 20px;
+            min-width: 240px;
+        }
+
+        .items {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgb(235, 235, 235);
+        }
+    </style>
 </head>
 <body>
-<h1>Список товаров</h1>
-{% if orders %}
-    {% for order in orders %}
-        <h3>заказ {{ order.id }}</h3>
+    <h1>Заказы</h1>
 
-        <p>Покупатель {{ order.buyer_id }}</p>
-        <p>Общ стоимость {{ order.total_price }}</p>
-    {% endfor %}
-{% else %}
-    <p>нет заказов</p>
-{% endif %} 
+    {% if orders %}
+        <div class="container">
+            {% for order in orders %}
+                <div class="block">
+                    <div><strong>Заказ #{{ order.id }}</strong></div>
+                    <div>Покупатель ID: {{ order.buyer_id }}</div>
+                    <div>Дата: {{ order.dt }}</div>
+                    <div>Общая стоимость: {{ order.total_price }}</div>
 
+                    {% if order.order_items %}
+                        <div class="items">
+                            <div><strong>Позиции:</strong></div>
+                            {% for item in order.order_items %}
+                                <div>
+                                    Товар ID: {{ item.product_id }} - {{ item.count }} шт {{ item.price }} = {{ item.total_price }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div>Заказов нет</div>
+    {% endif %}
 </body>
 </html>
-
