@@ -28,13 +28,16 @@
                 <div>Количество на складе: {{ product.stock }}</div>
                 <div>Цена: {{ product.price }}</div>
 
-                <div>ID продавца: {{ product.seller_id }}</div>
-                <div>ID категории: {{ product.category_id }}</div>
+                <div>ID продавца: {{ product.seller_name }}</div>
+                <div>ID категории: {{ product.category_name }}</div>
             </div>
         {% endfor %}
     </div>
     {% else %}
         <div>Товаров нет</div>
     {% endif %}
+    <div class="block">
+        <div><a href="{{ url_for('users:users_page') }}">Пользователи</a></div>
+    </div>
 </body>
 </html>
