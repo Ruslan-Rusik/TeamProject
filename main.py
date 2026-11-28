@@ -9,7 +9,7 @@ from config.database_config.config import get_db, engine, session, Base
 from database.models import Seller, Product, Category, User
 from sqlalchemy import select
 
-import product.endpoints.endpoints, user.endpoints.endpoints as apps
+import product.endpoints.endpoints, user.endpoints.endpoints, order.endpoints.endpoints as apps
 
 @asynccontextmanager
 async def startup(app: FastAPI):
