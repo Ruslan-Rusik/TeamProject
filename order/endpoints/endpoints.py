@@ -20,11 +20,7 @@ async def get_orders(request: Request, session: AsyncSession = Depends(get_db)):
         select(Order).options(selectinload(Order.order_items))
     )
     orders = res.scalars().all()
-    return templates.TemplateResponse(
-        request,
-        name="order_template/order.html",
-        context={"orders": orders},
-    )
+    return orders
 
 
 @order_router.post(
