@@ -7,11 +7,11 @@ from sqlalchemy.orm import selectinload
 from config.database_config.config import get_db
 from config.fastapi_config.fastapi_config import templates
 from database.order import Order
-from config.routes.routes import order_router
+from config.routes.routes import order_router, order_router_render
 
 
 
-@order_router.get("/order_page", name="orders:order_page", response_class=HTMLResponse)
+@order_router_render.get("/order_page", name="orders:order_page", response_class=HTMLResponse)
 async def order_page(request: Request, session: AsyncSession = Depends(get_db)):
     res = await session.execute(
         select(Order)
