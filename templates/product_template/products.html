@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Products</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .product-card {
+            width: 220px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .product-card h2 {
+            margin-top: 0;
+        }
+
+        .product-card a {
+            color: blue;
+            text-decoration: none;
+        }
+
+        .product-card a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Каталог продуктов</h1>
+
+    <p>
+        <a href="/">Главная страница</a>
+    </p>
+
+    <div class="products">
+
+        {% for product in products %}
+            <div class="product-card">
+                <h2>{{ product.name }}</h2>
+
+                <p>{{ product.description }}</p>
+                <p>Цена: {{ product.price }} ₸</p>
+                <p>В наличии: {{ product.stock }}</p>
+
+                <a href="{{ request.url_for('products:product_page', idx=product.id) }}">
+                    Подробнее →
+                </a>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

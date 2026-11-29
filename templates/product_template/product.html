@@ -2,9 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>{{ product.name }}</title>
 </head>
 <body>
+
+    <h1>{{ product.name }}</h1>
+
+    <p><strong>ID:</strong> {{ product.id }}</p>
+    <p><strong>Описание:</strong> {{ product.description }}</p>
+    <p><strong>Цена:</strong> {{ product.price }} ₸</p>
+    <p><strong>Количество на складе:</strong> {{ product.stock }}</p>
+    <p><strong>ID продавца:</strong> {{ product.seller_id }}</p>
+    <p><strong>ID категории:</strong> {{ product.category_id }}</p>
+
+    <br>
+
+    <a href="{{ request.url_for('products:products_page') }}">
+        <button type="button">← Назад в каталог</button>
+    </a>
 
 </body>
 </html>

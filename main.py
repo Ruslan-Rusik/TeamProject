@@ -10,6 +10,7 @@ from database.models import Seller, Product, Category, User
 from sqlalchemy import select
 
 import product.endpoints.endpoints, user.endpoints.endpoints as apps
+import product.render.render
 
 @asynccontextmanager
 async def startup(app: FastAPI):
