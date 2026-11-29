@@ -102,7 +102,7 @@
                 <p>Цена: {{ product.price }} ₸</p>
                 <p>В наличии: {{ product.stock }}</p>
 
-                <a href="{{ request.url_for('product:product_page', idx=product.id) }}">
+                <a href="{{ request.url_for('products:product_page', idx=product.id) }}">
                     Подробнее →
                 </a>
             </div>
