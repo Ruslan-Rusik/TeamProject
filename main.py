@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Request, Form, Depends
 from contextlib import asynccontextmanager
-from config.routes.routes import user_router, product_router, order_router
+from config.routes.routes import user_router, product_router, order_router, order_router_render, user_router_render, product_router_render
 from config.fastapi_config.fastapi_config import templates
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -9,8 +9,9 @@ from config.database_config.config import get_db, engine, session, Base
 from database.models import Seller, Product, Category, User
 from sqlalchemy import select
 
-import product.endpoints.endpoints, user.endpoints.endpoints as apps
-import product.render.render
+import product.endpoints.endpoints, user.endpoints.endpoints, order.endpoints.endpoints
+import user.render.endpoints, order.render.render
+
 
 @asynccontextmanager
 async def startup(app: FastAPI):
@@ -23,6 +24,10 @@ app = FastAPI(lifespan=startup)
 app.include_router(user_router)
 app.include_router(product_router)
 app.include_router(order_router)
+app.include_router(user_router_render)
+app.include_router(product_router_render)
+app.include_router(order_router_render)
+
 @app.get('/')
 async def main(request: Request, db: AsyncSession = Depends(get_db)):
     product_result = await db.execute(select(Product.name, Product.description, Product.stock, Product.price,

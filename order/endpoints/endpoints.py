@@ -1,5 +1,4 @@
 from decimal import Decimal
-from typing import List
 
 from fastapi import Depends, HTTPException, Request, status
 from sqlalchemy import select
@@ -7,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from config.database_config.config import get_db
+from config.fastapi_config.fastapi_config import templates
 from config.routes.routes import order_router
 from database.order import Order, OrderItem as OrderItemModel
 from database.product import Product
@@ -14,13 +14,17 @@ from database.user import Buyer
 from order.schema.schema import OrderCresate, OrderResponce
 
 
-@order_router.get("/", response_model=List[OrderResponce], name="orders:all_orders")
+@order_router.get("/", name="orders:all_orders")
 async def get_orders(request: Request, session: AsyncSession = Depends(get_db)):
     res = await session.execute(
         select(Order).options(selectinload(Order.order_items))
     )
     orders = res.scalars().all()
-    return orders
+    return templates.TemplateResponse(
+        request,
+        name="order_template/order.html",
+        context={"orders": orders},
+    )
 
 
 @order_router.post(

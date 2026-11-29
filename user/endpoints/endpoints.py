@@ -11,7 +11,7 @@ from config.routes.routes import user_router
 
 
 
-@user_router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
+@user_router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED, name="users:post")
 async def create_user(user_in: UserCreate, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(User).filter(User.email == user_in.email))
     existing_user = result.scalars().first()
@@ -43,7 +43,7 @@ async def create_user(user_in: UserCreate, db: AsyncSession = Depends(get_db)):
     }
 
 
-@user_router.get("/", response_model=List[UserResponse])
+@user_router.get("/", response_model=List[UserResponse], name="users:get")
 async def get_users(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(User))
     users = result.scalars().all()
@@ -63,15 +63,9 @@ async def get_users(db: AsyncSession = Depends(get_db)):
         for user in users
     ]
 
-@user_router.get("/users_page",name="users:users_page")
-async def get_users(request:Request,session: AsyncSession = Depends(get_db)):
-    res = await session.execute(select(User))
-    users = res.scalars().all()
-    context = {"users":users}
-    return templates.TemplateResponse(request=request,name="user_template/user.html",context=context)
 
 
-@user_router.get("/{user_id}", response_model=UserResponse)
+@user_router.get("/{user_id}", response_model=UserResponse, name="users:user")
 async def get_user(user_id: int, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(User).filter(User.id == user_id))
     user = result.scalars().first()
