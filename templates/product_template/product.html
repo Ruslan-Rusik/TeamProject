@@ -3,6 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <title>{{ product.name }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        .product-details {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 28px;
+            color: #1e293b;
+        }
+
+        p {
+            padding: 12px 15px;
+            margin: 10px 0;
+            background: #f8fafc;
+            border-radius: 7px;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        p strong {
+            color: #1e293b;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        button {
+            padding: 11px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                margin: 15px;
+            }
+
+            .product-details {
+                margin: 20px auto;
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -17,7 +92,7 @@
 
     <br>
 
-    <a href="{{ request.url_for('products:products_page') }}">
+    <a href="{{ request.url_for('product:products_page') }}">
         <button type="button">← Назад в каталог</button>
     </a>
 
