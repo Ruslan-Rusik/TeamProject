@@ -10,7 +10,7 @@ from database.models import Seller, Product, Category, User
 from sqlalchemy import select
 
 import product.endpoints.endpoints, user.endpoints.endpoints, order.endpoints.endpoints
-import user.render.endpoints, order.render.render, product.render
+import user.render.endpoints, order.render.render
 
 
 @asynccontextmanager
