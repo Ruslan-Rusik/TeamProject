@@ -106,7 +106,6 @@ async def create_order(
         await session.rollback()
         raise
 
-
 @order_router.get("/{order_id}", response_model=OrderResponce)
 async def get_order(order_id: int, session: AsyncSession = Depends(get_db)):
     res = await session.execute(
@@ -123,3 +122,5 @@ async def get_order(order_id: int, session: AsyncSession = Depends(get_db)):
         )
 
     return order
+
+
