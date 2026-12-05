@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ #{{ order_id }}</title>
+</head>
+<body>
+    {% if order %}
+        <h1>заказ {{ order.id }}</h1>
+        <p>покупатель {{ order.buyer_id }}</p>
+        <p>сумма {{ order.total_price }}</p>
+
+        <h2>Товары</h2>
+        <ul>
+            {% for item in order.order_items %}
+                <li>Товар #{{ item.product_id }} + {{ item.count }} шт ({{ item.total_price }})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>заказ #{{ order_id }} не найден</p>
+    {% endif %}
+</body>
+</html>

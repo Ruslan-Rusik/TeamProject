@@ -22,6 +22,11 @@
             padding-top: 10px;
             border-top: 1px solid rgb(235, 235, 235);
         }
+
+        .detail-link {
+            display: inline-block;
+            margin-top: 12px;
+        }
     </style>
 </head>
 <body>
@@ -32,13 +37,13 @@
             {% for order in orders %}
                 <div class="block">
                     <div><strong>Заказ #{{ order.id }}</strong></div>
-                    <div>Покупатель ID: {{ order.buyer_id }}</div>
-                    <div>Дата: {{ order.dt }}</div>
-                    <div>Общая стоимость: {{ order.total_price }}</div>
+                    <div>покупатель ID: {{ order.buyer_id }}</div>
+                    <div>дата: {{ order.dt }}</div>
+                    <div>общ стоимость: {{ order.total_price }}</div>
 
                     {% if order.order_items %}
                         <div class="items">
-                            <div><strong>Позиции:</strong></div>
+                            <div><strong>позиции:</strong></div>
                             {% for item in order.order_items %}
                                 <div>
                                     Товар ID: {{ item.product_id }} - {{ item.count }} шт {{ item.price }} = {{ item.total_price }}
@@ -46,6 +51,10 @@
                             {% endfor %}
                         </div>
                     {% endif %}
+
+                    <div class="detail-link">
+                        <a href="{{ request.url_for('orders:order_detail', order_id=order.id) }}">подробнее</a>
+                    </div>
                 </div>
             {% endfor %}
         </div>

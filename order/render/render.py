@@ -25,3 +25,24 @@ async def order_page(request: Request, session: AsyncSession = Depends(get_db)):
         name="order_template/order.html",
         context={"orders": orders},
     )
+
+
+
+@order_router_render.get("/order_page/{order_id}", name="orders:order_detail", response_class=HTMLResponse)
+async def order_detail(
+    order_id: int,
+    request: Request,
+    session: AsyncSession = Depends(get_db),
+):
+    res = await session.execute(
+        select(Order)
+        .where(Order.id == order_id)
+        .options(selectinload(Order.order_items))
+    )
+    order = res.scalar_one_or_none()
+
+    return templates.TemplateResponse(
+        request,
+        name="order_template/order_detail.html",
+        context={"order": order, "order_id": order_id},
+    )
