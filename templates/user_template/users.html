@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% if users %}
+{% for elem in users %}
+<h1>{{ elem.username }} -- {{ elem.id }}</h1>
+<a href="{{ url_for('user:profile', user_id=elem.id) }}" class="list-group-item list-group-item-action">Профиль</a>
+{% endfor %}
+{% else %}
+<h1>БД пустая юзеров сьели волки</h1>
+{% endif %}
+<a href="/">main page</a>
+<a href="/users/">Get Users</a>
+</body>
+</html>
